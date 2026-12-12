@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: dealership-api
+
+server:
+  port: 8080
+  error:
+    # Para que el cuerpo de error de Spring Boot incluya el mensaje de nuestras excepciones
+    include-message: always
