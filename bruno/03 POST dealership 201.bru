@@ -1,0 +1,25 @@
+meta {
+  name: 03 POST dealership 201
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/v1/dealerships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Eco Motor Parla",
+    "city": "Parla",
+    "foundedYear": 2015,
+    "type": "MULTIBRAND",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 201
+}

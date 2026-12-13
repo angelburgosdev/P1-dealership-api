@@ -1,0 +1,27 @@
+meta {
+  name: 09e POST car km negativos 400
+  type: http
+  seq: 24
+}
+
+post {
+  url: http://localhost:8080/api/v1/cars
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "brand": "Peugeot",
+    "model": "3008",
+    "fuelType": "HYBRID",
+    "year": 2023,
+    "price": 28900,
+    "km": -1,
+    "dealershipId": 4
+  }
+}
+
+assert {
+  res.status: eq 400
+}

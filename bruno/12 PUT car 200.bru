@@ -1,0 +1,27 @@
+meta {
+  name: 12 PUT car 200
+  type: http
+  seq: 30
+}
+
+put {
+  url: http://localhost:8080/api/v1/cars/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "brand": "Seat",
+    "model": "León FR",
+    "fuelType": "DIESEL",
+    "year": 2019,
+    "price": 14500,
+    "km": 68500,
+    "dealershipId": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+}

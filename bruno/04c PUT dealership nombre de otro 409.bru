@@ -1,0 +1,25 @@
+meta {
+  name: 04c PUT dealership nombre de otro 409
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/v1/dealerships/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Toledo Wagen",
+    "city": "Getafe",
+    "foundedYear": 2010,
+    "type": "MULTIBRAND",
+    "active": true
+  }
+}
+
+assert {
+  res.status: eq 409
+}

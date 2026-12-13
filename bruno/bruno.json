@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "P1 Dealership API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

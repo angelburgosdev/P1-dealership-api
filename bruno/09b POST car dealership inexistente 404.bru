@@ -1,0 +1,27 @@
+meta {
+  name: 09b POST car dealership inexistente 404
+  type: http
+  seq: 21
+}
+
+post {
+  url: http://localhost:8080/api/v1/cars
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "brand": "Peugeot",
+    "model": "3008",
+    "fuelType": "HYBRID",
+    "year": 2023,
+    "price": 28900,
+    "km": 12000,
+    "dealershipId": 999
+  }
+}
+
+assert {
+  res.status: eq 404
+}

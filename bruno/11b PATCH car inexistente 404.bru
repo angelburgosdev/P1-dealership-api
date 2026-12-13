@@ -1,0 +1,21 @@
+meta {
+  name: 11b PATCH car inexistente 404
+  type: http
+  seq: 28
+}
+
+patch {
+  url: http://localhost:8080/api/v1/cars/999
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "SOLD"
+  }
+}
+
+assert {
+  res.status: eq 404
+}

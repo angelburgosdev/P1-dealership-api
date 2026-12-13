@@ -1,0 +1,21 @@
+meta {
+  name: 11 PATCH car status 200
+  type: http
+  seq: 27
+}
+
+patch {
+  url: http://localhost:8080/api/v1/cars/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "SOLD"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
